@@ -1,0 +1,22 @@
+# Rust
+target/
+
+# macOS
+.DS_Store
+
+# Node
+build/
+prebuilds/
+node_modules/
+
+# Cache used by the ImHex-Patterns integration test
+.cache/
+
+# Compiled grammar artifacts
+*.wasm
+*.so
+*.dylib
+*.dll
+*.a
+*.o
+*.obj

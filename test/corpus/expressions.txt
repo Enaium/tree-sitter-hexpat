@@ -1,0 +1,219 @@
+================================================================================
+Expressions, casts, literals and type operators
+================================================================================
+
+fn expressions(u32 a, u32 b, u8 c) {
+    bool ok = a < b ? (a << 2) >> 1 >= b : false;
+    u32 mask = (a & 0xFF) | (b ^ 0x0F);
+    u64 size = sizeof(u32) + sizeof(a) + sizeof($);
+    auto address = addressof(parent.field) + addressof($);
+    auto kind = typenameof(u32);
+    u128 cast = (u32(a + b)) as u128;
+    u128 raw = u32(-1);
+    double ratio = 1.5f + 0.25e2 + 100.F;
+    char quote = ''';
+    char hex = '\x1b';
+    char wide = '\u1234';
+    str text = "hello\nworld" + " quoted \"text\"";
+    u8 arr[4] = { 1, 2, 3, 0x04 };
+    u8 bits = 0b1010'1010;
+    u8 oct = 0o77;
+    u16 sep = 01'000;
+    bool flags = a == b || a != b && c <= 0xFF ^^ true;
+    return ok;
+};
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (type
+          (builtin_type))
+        (identifier))
+      (parameter
+        (type
+          (builtin_type))
+        (identifier))
+      (parameter
+        (type
+          (builtin_type))
+        (identifier)))
+    (block
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (ternary_expression
+            (binary_expression
+              (identifier)
+              (identifier))
+            (binary_expression
+              (binary_expression
+                (parenthesized_expression
+                  (binary_expression
+                    (identifier)
+                    (number)))
+                (number))
+              (identifier))
+            (boolean_literal))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (binary_expression
+            (parenthesized_expression
+              (binary_expression
+                (identifier)
+                (number)))
+            (parenthesized_expression
+              (binary_expression
+                (identifier)
+                (number))))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (binary_expression
+            (binary_expression
+              (type_operator
+                (type
+                  (builtin_type)))
+              (type_operator
+                (type
+                  (identifier))))
+            (type_operator
+              (dollar)))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (binary_expression
+            (type_operator
+              (member_expression
+                (parent)
+                (identifier)))
+            (type_operator
+              (dollar)))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (type_operator
+            (type
+              (builtin_type)))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (reinterpret_expression
+            (parenthesized_expression
+              (cast_expression
+                (builtin_type)
+                (binary_expression
+                  (identifier)
+                  (identifier))))
+            (type
+              (builtin_type)))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (cast_expression
+            (builtin_type)
+            (unary_expression
+              (number)))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (binary_expression
+            (binary_expression
+              (number)
+              (number))
+            (number))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (char_literal)))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (char_literal)))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (char_literal)))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (binary_expression
+            (string)
+            (string))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (array_suffix
+            (number))
+          (array_initializer
+            (number)
+            (number)
+            (number)
+            (number))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (number)))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (number)))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (number)))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (binary_expression
+            (binary_expression
+              (identifier)
+              (identifier))
+            (binary_expression
+              (binary_expression
+                (binary_expression
+                  (identifier)
+                  (identifier))
+                (binary_expression
+                  (identifier)
+                  (number)))
+              (boolean_literal)))))
+      (return_statement
+        (identifier)))))

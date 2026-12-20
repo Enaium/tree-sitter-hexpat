@@ -1,0 +1,64 @@
+{
+  "name": "tree-sitter-hexpat",
+  "version": "0.1.0",
+  "description": "ImHex Pattern Language (PatternLanguage) grammar for tree-sitter",
+  "main": "bindings/node",
+  "types": "bindings/node/index.d.ts",
+  "keywords": [
+    "tree-sitter",
+    "hexpat",
+    "imhex",
+    "pattern-language",
+    "parser"
+  ],
+  "license": "MIT",
+  "files": [
+    "grammar.js",
+    "queries",
+    "src",
+    "bindings",
+    "tree-sitter.json",
+    "Cargo.toml",
+    "LICENSE",
+    "README.md"
+  ],
+  "dependencies": {
+    "node-addon-api": "^8.3.0",
+    "node-gyp-build": "^4.8.4"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.26.13"
+  },
+  "peerDependencies": {
+    "tree-sitter": "^0.25.0"
+  },
+  "peerDependenciesMeta": {
+    "tree-sitter": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "build": "node-gyp-build",
+    "test": "tree-sitter test",
+    "test:patterns": "node scripts/test-imhex-patterns.js",
+    "highlight": "tree-sitter highlight"
+  },
+  "tree-sitter": [
+    {
+      "scope": "source.hexpat",
+      "injection-regex": "^(hexpat|pat|hexinc)$",
+      "file-types": [
+        "hexpat",
+        "pat",
+        "hexinc"
+      ],
+      "highlights": [
+        "queries/highlights.scm"
+      ],
+      "locals": [
+        "queries/locals.scm"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+================================================================================
+Struct, enum, bitfield, union, namespace and using declarations
+================================================================================
+
+#pragma once
+#include <std/core.pat>
+
+enum Kind : u8 {
+    None,
+    First = 1 ... 5,
+};
+
+bitfield Flags {
+    active : 1;
+    unsigned count : 4;
+    signed delta : 3;
+    padding : 8;
+    if (active == 1)
+        u8 rest : 4;
+};
+
+struct Header<T, auto N> : Base<T> {
+    const u32 id = 0x10'0000;
+    T items[N] @ 0x10 [[inline]];
+    u8 *ptr : u32 @ 0x20;
+    u8 *table[4] : u16;
+    char name[];
+    u8 raw @ 0x30 [[name("raw")]];
+    if (N > 0) {
+        u32 extra;
+    }
+    match (id) {
+        (0): u8 zero;
+        (_): u8 other;
+    }
+};
+
+union Choice {
+    u8 byte;
+    u16 word;
+};
+
+namespace auto My::NS {
+    using Handle = u64 [[format("format_handle")]];
+    import std.mem;
+    import * from DFIR.FAT32 as FAT32Pat;
+    u32 value @ 0x00;
+};
+
+MyStruct data @ 0x00 [[export]];
+type::Magic<"MAGIC"> signature;
+std::mem::AlignTo<4>;
+Nested<Color<true>, 4> nested @ 0x40;
+u32 inputs in;
+bool options in = false;
+s32 output out;
+u8 anonymous @ 0x80 [[name("anonymous")]];
+--------------------------------------------------------------------------------
+
+(program
+  (preproc_directive
+    (preproc_pragma))
+  (preproc_directive
+    (preproc_include))
+  (enum_declaration
+    (identifier)
+    (type
+      (builtin_type))
+    (enum_body
+      (enum_entry
+        (identifier))
+      (enum_entry
+        (identifier)
+        (number)
+        (number))))
+  (bitfield_declaration
+    (identifier)
+    (block
+      (bitfield_field
+        (identifier)
+        (number))
+      (bitfield_field
+        (identifier)
+        (number))
+      (bitfield_field
+        (identifier)
+        (number))
+      (bitfield_field
+        (number))
+      (if_statement
+        (binary_expression
+          (identifier)
+          (number))
+        (variable_declaration
+          (type
+            (builtin_type))
+          (variable_declarator
+            (identifier)
+            (number))))))
+  (struct_declaration
+    (identifier)
+    (template_parameter_list
+      (template_parameter
+        (identifier))
+      (template_parameter
+        (identifier)))
+    (type
+      (identifier)
+      (template_argument_list
+        (template_argument
+          (type
+            (identifier)))))
+    (block
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (number)))
+      (variable_declaration
+        (type
+          (identifier))
+        (variable_declarator
+          (identifier)
+          (array_suffix
+            (identifier))
+          (placement_clause
+            (number)))
+        (attribute
+          (attribute_item
+            (identifier))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (pointer_declarator
+          (identifier)
+          (type
+            (builtin_type))
+          (placement_clause
+            (number))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (pointer_declarator
+          (identifier)
+          (array_suffix
+            (number))
+          (type
+            (builtin_type))))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (array_suffix)))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (placement_clause
+            (number)))
+        (attribute
+          (attribute_item
+            (identifier)
+            (argument_list
+              (string)))))
+      (if_statement
+        (binary_expression
+          (identifier)
+          (number))
+        (block
+          (variable_declaration
+            (type
+              (builtin_type))
+            (variable_declarator
+              (identifier)))))
+      (match_statement
+        (identifier)
+        (match_body
+          (match_case
+            (match_pattern
+              (number))
+            (variable_declaration
+              (type
+                (builtin_type))
+              (variable_declarator
+                (identifier))))
+          (match_case
+            (match_pattern)
+            (variable_declaration
+              (type
+                (builtin_type))
+              (variable_declarator
+                (identifier))))))))
+  (union_declaration
+    (identifier)
+    (block
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)))))
+  (namespace_declaration
+    (qualified_identifier
+      (identifier)
+      (identifier))
+    (block
+      (using_declaration
+        (identifier)
+        (type
+          (builtin_type))
+        (attribute
+          (attribute_item
+            (identifier)
+            (argument_list
+              (string)))))
+      (import_declaration
+        (identifier)
+        (identifier))
+      (import_declaration
+        (identifier)
+        (identifier)
+        (identifier))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (placement_clause
+            (number))))))
+  (variable_declaration
+    (type
+      (identifier))
+    (variable_declarator
+      (identifier)
+      (placement_clause
+        (number)))
+    (attribute
+      (attribute_item
+        (identifier))))
+  (variable_declaration
+    (type
+      (qualified_identifier
+        (identifier)
+        (identifier))
+      (template_argument_list
+        (template_argument
+          (string))))
+    (variable_declarator
+      (identifier)))
+  (variable_declaration
+    (type
+      (qualified_identifier
+        (identifier)
+        (identifier)
+        (identifier))
+      (template_argument_list
+        (template_argument
+          (number)))))
+  (variable_declaration
+    (type
+      (identifier)
+      (template_argument_list
+        (template_argument
+          (type
+            (identifier)
+            (template_argument_list
+              (template_argument
+                (boolean_literal)))))
+        (template_argument
+          (number))))
+    (variable_declarator
+      (identifier)
+      (placement_clause
+        (number))))
+  (variable_declaration
+    (type
+      (builtin_type))
+    (variable_declarator
+      (identifier)))
+  (variable_declaration
+    (type
+      (builtin_type))
+    (variable_declarator
+      (identifier)
+      (boolean_literal)))
+  (variable_declaration
+    (type
+      (builtin_type))
+    (variable_declarator
+      (identifier)))
+  (variable_declaration
+    (type
+      (builtin_type))
+    (variable_declarator
+      (identifier)
+      (placement_clause
+        (number)))
+    (attribute
+      (attribute_item
+        (identifier)
+        (argument_list
+          (string))))))

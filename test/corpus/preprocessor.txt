@@ -1,0 +1,171 @@
+================================================================================
+Preprocessor directives, comments, attributes and macro statements
+================================================================================
+
+#pragma once
+#pragma description Test file
+#pragma MIME text/plain
+#pragma endian little
+#pragma array_limit 0x1fffffff
+
+#define MAGIC 0x1234
+#define TEXT_FMT format("text_fmt"), transform("text_fmt")
+#define DECODERET value = ret & 0x7fffffff; bitindex = ret >> 32;
+
+#include <std/core.pat>
+#include "local.hexpat"
+
+#ifdef __IMHEX__
+import std.mem;
+#endif
+
+#undef MAGIC
+
+/*!
+ * Global documentation comment
+ */
+namespace Test {
+    /**
+     * Struct documentation comment
+     */
+    struct S {
+        u32 magic [[name(std::format("Magic {:#x}", MAGIC)), comment("Has # and ... and /* text */")]];
+        u32 value = MAGIC;
+        u32 other = value + MAGIC [[TEXT_FMT]];
+    };
+}
+
+fn f() {
+    u64 ret = 0;
+    u32 value = 0;
+    u32 bitindex = 0;
+    ret = decode();DECODERET
+    if (value != 0) return ret;
+    return 0;
+};
+
+// Single line comment
+u32 global @ 0x00;
+--------------------------------------------------------------------------------
+
+(program
+  (preproc_directive
+    (preproc_pragma))
+  (preproc_directive
+    (preproc_pragma))
+  (preproc_directive
+    (preproc_pragma))
+  (preproc_directive
+    (preproc_pragma))
+  (preproc_directive
+    (preproc_pragma))
+  (preproc_directive
+    (preproc_define))
+  (preproc_directive
+    (preproc_define))
+  (preproc_directive
+    (preproc_define))
+  (preproc_directive
+    (preproc_include))
+  (preproc_directive
+    (preproc_include))
+  (preproc_directive
+    (preproc_ifdef))
+  (import_declaration
+    (identifier)
+    (identifier))
+  (preproc_directive
+    (preproc_endif))
+  (preproc_directive
+    (preproc_undef))
+  (comment)
+  (namespace_declaration
+    (identifier)
+    (block
+      (comment)
+      (struct_declaration
+        (identifier)
+        (block
+          (variable_declaration
+            (type
+              (builtin_type))
+            (variable_declarator
+              (identifier))
+            (attribute
+              (attribute_item
+                (identifier)
+                (argument_list
+                  (call_expression
+                    (qualified_identifier
+                      (identifier)
+                      (identifier))
+                    (argument_list
+                      (string)
+                      (identifier)))))
+              (attribute_item
+                (identifier)
+                (argument_list
+                  (string)))))
+          (variable_declaration
+            (type
+              (builtin_type))
+            (variable_declarator
+              (identifier)
+              (identifier)))
+          (variable_declaration
+            (type
+              (builtin_type))
+            (variable_declarator
+              (identifier)
+              (binary_expression
+                (identifier)
+                (identifier)))
+            (attribute
+              (attribute_item
+                (identifier))))))))
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (number)))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (number)))
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (number)))
+      (assignment_statement
+        (identifier)
+        (assignment_operator)
+        (call_expression
+          (identifier)
+          (argument_list)))
+      (macro_statement
+        (identifier))
+      (if_statement
+        (binary_expression
+          (identifier)
+          (number))
+        (return_statement
+          (identifier)))
+      (return_statement
+        (number))))
+  (comment)
+  (variable_declaration
+    (type
+      (builtin_type))
+    (variable_declarator
+      (identifier)
+      (placement_clause
+        (number)))))

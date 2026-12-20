@@ -1,0 +1,107 @@
+================================================================================
+Match statements, patterns and enum ranges
+================================================================================
+
+enum Opcode : u8 {
+    Nop = 0x00,
+    Load = 0x10 ... 0x1F,
+    Store,
+};
+
+fn dispatch(u8 opcode, bool flag, u8 value) {
+    match (opcode, flag, value) {
+        (Opcode::Nop, _, _):
+            return 0;
+        (0x10 ... 0x1F | 0x20, true, 0 ... 3 | 5 ... 9): {
+            return 1;
+        }
+        (_, false, 10): return 2;
+        (_):
+            return -1;
+    }
+    match (value) {
+        (0): {}
+    }
+};
+--------------------------------------------------------------------------------
+
+(program
+  (enum_declaration
+    (identifier)
+    (type
+      (builtin_type))
+    (enum_body
+      (enum_entry
+        (identifier)
+        (number))
+      (enum_entry
+        (identifier)
+        (number)
+        (number))
+      (enum_entry
+        (identifier))))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (type
+          (builtin_type))
+        (identifier))
+      (parameter
+        (type
+          (builtin_type))
+        (identifier))
+      (parameter
+        (type
+          (builtin_type))
+        (identifier)))
+    (block
+      (match_statement
+        (identifier)
+        (identifier)
+        (identifier)
+        (match_body
+          (match_case
+            (match_pattern
+              (qualified_identifier
+                (identifier)
+                (identifier)))
+            (match_pattern)
+            (match_pattern)
+            (return_statement
+              (number)))
+          (match_case
+            (match_pattern
+              (number)
+              (number)
+              (number))
+            (match_pattern
+              (boolean_literal))
+            (match_pattern
+              (number)
+              (number)
+              (number)
+              (number))
+            (block
+              (return_statement
+                (number))))
+          (match_case
+            (match_pattern)
+            (match_pattern
+              (boolean_literal))
+            (match_pattern
+              (number))
+            (return_statement
+              (number)))
+          (match_case
+            (match_pattern)
+            (return_statement
+              (unary_expression
+                (number))))))
+      (match_statement
+        (identifier)
+        (match_body
+          (match_case
+            (match_pattern
+              (number))
+            (block)))))))

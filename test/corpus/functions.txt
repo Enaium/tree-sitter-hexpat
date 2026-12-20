@@ -1,0 +1,151 @@
+================================================================================
+Functions, control flow, loops and try/catch
+================================================================================
+
+fn add(ref u32 value, auto ... args) {
+    u32 result = value + 4;
+    if (result > 0 && args) {
+        return result;
+    } else if (result < 0)
+        return 0;
+    else
+        return -1;
+};
+
+fn loops() {
+    u32 total = 0;
+    for (u32 i = 0, i < 10, i += 1) {
+        total += i;
+    }
+    while (total > 0) {
+        total -= 1;
+        if (total == 5) break;
+        continue;
+    }
+    try {
+        std::assert(total == 0, "done");
+    } catch {
+        total = 0;
+    }
+    $ = 0x10;
+    parent.value = total;
+    this.items[0] = total;
+};
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (type
+          (builtin_type))
+        (identifier))
+      (parameter
+        (identifier)))
+    (block
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (binary_expression
+            (identifier)
+            (number))))
+      (if_statement
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (number))
+          (identifier))
+        (block
+          (return_statement
+            (identifier)))
+        (if_statement
+          (binary_expression
+            (identifier)
+            (number))
+          (return_statement
+            (number))
+          (return_statement
+            (unary_expression
+              (number)))))))
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (variable_declaration
+        (type
+          (builtin_type))
+        (variable_declarator
+          (identifier)
+          (number)))
+      (for_statement
+        (variable_declaration_no_semicolon
+          (type
+            (builtin_type))
+          (variable_declarator
+            (identifier)
+            (number)))
+        (binary_expression
+          (identifier)
+          (number))
+        (assignment_statement_no_semicolon
+          (identifier)
+          (assignment_operator)
+          (number))
+        (block
+          (assignment_statement
+            (identifier)
+            (assignment_operator)
+            (identifier))))
+      (while_statement
+        (binary_expression
+          (identifier)
+          (number))
+        (block
+          (assignment_statement
+            (identifier)
+            (assignment_operator)
+            (number))
+          (if_statement
+            (binary_expression
+              (identifier)
+              (number))
+            (break_statement))
+          (continue_statement)))
+      (try_statement
+        (block
+          (call_statement
+            (call_expression
+              (qualified_identifier
+                (identifier)
+                (identifier))
+              (argument_list
+                (binary_expression
+                  (identifier)
+                  (number))
+                (string)))))
+        (block
+          (assignment_statement
+            (identifier)
+            (assignment_operator)
+            (number))))
+      (assignment_statement
+        (dollar)
+        (assignment_operator)
+        (number))
+      (assignment_statement
+        (member_expression
+          (parent)
+          (identifier))
+        (assignment_operator)
+        (identifier))
+      (assignment_statement
+        (subscript_expression
+          (member_expression
+            (this)
+            (identifier))
+          (number))
+        (assignment_operator)
+        (identifier)))))

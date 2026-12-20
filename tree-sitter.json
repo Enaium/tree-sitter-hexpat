@@ -1,0 +1,36 @@
+{
+  "grammars": [
+    {
+      "name": "hexpat",
+      "camelcase": "Hexpat",
+      "scope": "source.hexpat",
+      "file-types": [
+        "hexpat",
+        "pat",
+        "hexinc"
+      ],
+      "highlights": [
+        "queries/highlights.scm"
+      ],
+      "locals": [
+        "queries/locals.scm"
+      ],
+      "injection-regex": "^(hexpat|pat|hexinc)$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "ImHex Pattern Language (PatternLanguage) grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "tree-sitter-hexpat contributors"
+      }
+    ]
+  },
+  "bindings": {
+    "c": true,
+    "node": true,
+    "rust": true
+  }
+}
